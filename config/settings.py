@@ -105,9 +105,12 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
+# Internationalization
+# https://docs.djangoproject.com/en/5.2/topics/i18n/
+
 LANGUAGE_CODE = 'pt-br'
 
-TIME_ZONE = 'Americas/Manaus'
+TIME_ZONE = 'America/Manaus'
 
 USE_I18N = True
 
