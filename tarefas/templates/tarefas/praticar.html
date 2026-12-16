@@ -33,6 +33,7 @@
       border: 2px solid #cccccc;
       padding: 0.45rem;
       margin-right: 0.75rem;
+      margin-bottom: 0.75rem;
     }
     button {
       background: #ffd54f;
@@ -69,17 +70,26 @@
     <section aria-labelledby="sec-audio">
       <h2 id="sec-audio">Controles de áudio e leitura assistida</h2>
       <p>
-        Atalhos: Alt + L lê a lição; Alt + C lê o código com indentação;
+        Atalhos: Alt + L lê a lição; Alt + C lê o código linha por linha;
         Alt + R lê o resultado; Alt + S interrompe o áudio.
       </p>
+
       <label for="velocidade-voz">Velocidade da voz</label>
       <select id="velocidade-voz">
         <option value="0.85">Lenta (0.85x)</option>
         <option value="1.0" selected>Normal (1.0x)</option>
-        <option value="1.2">Rápida (1.2x)</option>
-        <option value="1.45">Muito rápida (1.45x)</option>
+        <option value="1.3">Rápida (1.3x)</option>
+        <option value="1.7">Muito rápida (1.7x)</option>
+        <option value="2.2">Alta velocidade (2.2x)</option>
+      </select>
+
+      <label for="modo-pontuacao">Leitura de símbolos no código</label>
+      <select id="modo-pontuacao">
+        <option value="detalhado" selected>Falar símbolos e pontuação (recomendado para Python)</option>
+        <option value="simples">Leitura simples do texto</option>
       </select>
       <br>
+
       <button type="button" id="btn-ler-licao">Ouvir lição em voz alta</button>
       <button type="button" id="btn-ler-codigo">Ler código linha por linha e indentação</button>
       <button type="button" id="btn-ler-resultado">Ouvir retorno da execução</button>
@@ -144,6 +154,7 @@
     (function () {
       const synth = window.speechSynthesis;
       const selectRate = document.getElementById('velocidade-voz');
+      const selectPontuacao = document.getElementById('modo-pontuacao');
       const statusAudio = document.getElementById('status-audio');
       const textareaCodigo = document.getElementById('id_codigo');
 
@@ -152,6 +163,33 @@
           synth.cancel();
         }
         statusAudio.textContent = 'Áudio interrompido.';
+      }
+
+      function falarSimbolosCodigo(trecho) {
+        if (!selectPontuacao || selectPontuacao.value !== 'detalhado') {
+          return trecho;
+        }
+        return trecho
+          .replace(/==/g, ' igual igual ')
+          .replace(/!=/g, ' diferente de ')
+          .replace(/>=/g, ' maior ou igual a ')
+          .replace(/<=/g, ' menor ou igual a ')
+          .replace(/=/g, ' igual ')
+          .replace(/:/g, ' dois pontos ')
+          .replace(/\(/g, ' abre parênteses ')
+          .replace(/\)/g, ' fecha parênteses ')
+          .replace(/\[/g, ' abre colchetes ')
+          .replace(/\]/g, ' fecha colchetes ')
+          .replace(/\{/g, ' abre chaves ')
+          .replace(/\}/g, ' fecha chaves ')
+          .replace(/'/g, ' aspas simples ')
+          .replace(/"/g, ' aspas duplas ')
+          .replace(/#/g, ' cerquilha ')
+          .replace(/,/g, ' vírgula ')
+          .replace(/\+/g, ' mais ')
+          .replace(/-/g, ' menos ')
+          .replace(/\*/g, ' vezes ')
+          .replace(/\//g, ' dividido por ');
       }
 
       function falarTexto(texto, descricaoStatus) {
@@ -200,7 +238,7 @@
           }
           const tabs = (linha.match(/\t/g) || []).length;
           const espacos = linha.length - linha.trimStart().length;
-          let infoEspacos = `sem indentação`;
+          let infoEspacos = 'sem indentação';
           if (tabs > 0 && espacos > 0) {
             infoEspacos = `com ${tabs} tabulações e ${espacos} espaços`;
           } else if (tabs > 0) {
@@ -208,7 +246,8 @@
           } else if (espacos > 0) {
             infoEspacos = `com ${espacos} espaços de indentação`;
           }
-          return `Linha ${numero}, ${infoEspacos}: ${linha.trim()}`;
+          const conteudoFalado = falarSimbolosCodigo(linha.trim());
+          return `Linha ${numero}, ${infoEspacos}: ${conteudoFalado}.`;
         });
         falarTexto(descricoes.join(' '), 'Lendo código linha por linha com indentação.');
       }
