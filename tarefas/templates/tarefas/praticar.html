@@ -1,82 +1,252 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Homenagem | Mural de Homenagens</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f4f6f9;
-        }
-    </style>
+  <meta charset="utf-8">
+  <title>Praticar: {{ licao.titulo }} — Instituto Flex Peak</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      max-width: 840px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: #121212;
+      color: #f4f4f4;
+    }
+    a, button, textarea, select { font-size: 1.05rem; }
+    a { color: #ffd54f; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 210px;
+      background: #1e1e1e;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 0.75rem;
+      margin-top: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    select {
+      background: #1e1e1e;
+      color: #ffffff;
+      border: 2px solid #cccccc;
+      padding: 0.45rem;
+      margin-right: 0.75rem;
+    }
+    button {
+      background: #ffd54f;
+      color: #121212;
+      border: 2px solid #ffffff;
+      padding: 0.6rem 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    pre {
+      background: #1b1b1b;
+      border: 1px solid #777777;
+      padding: 0.75rem;
+      white-space: pre-wrap;
+    }
+    :focus {
+      outline: 3px solid #ffd54f;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
+  <a href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'inicio' %}">
-                <i class="bi bi-award-fill text-warning me-2"></i>Mural de Homenagens
-            </a>
-            <a href="{% url 'inicio' %}" class="btn btn-sm btn-outline-light">
-                <i class="bi bi-arrow-left me-1"></i>Voltar
-            </a>
-        </div>
-    </nav>
+  <header>
+    <h1>{{ licao.titulo }}</h1>
+    <p>Instituto Flex Peak — Professor Érico Bognove — Módulo: {{ licao.modulo }}</p>
+    <p><a href="{% url 'inicio' %}">Voltar para a lista de lições</a></p>
+  </header>
 
-    <div class="container pb-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-6">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-header bg-white fw-bold py-3">
-                        <i class="bi bi-pencil-square me-1 text-primary"></i> Editar Homenagem
-                    </div>
-                    <div class="card-body">
-                        <form method="POST">
-                            {% csrf_token %}
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">Homenageado(a)</label>
-                                <input type="text" name="nome_homenageado" class="form-control" value="{{ homenagem.nome_homenageado }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">Título da Homenagem</label>
-                                <input type="text" name="titulo" class="form-control" value="{{ homenagem.titulo }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">Categoria</label>
-                                <select name="categoria" class="form-select">
-                                    <option value="T" {% if homenagem.categoria == 'T' %}selected{% endif %}>Tributo</option>
-                                    <option value="M" {% if homenagem.categoria == 'M' %}selected{% endif %}>Marco / Conquista</option>
-                                    <option value="D" {% if homenagem.categoria == 'D' %}selected{% endif %}>Despedida / Gratidão</option>
-                                    <option value="C" {% if homenagem.categoria == 'C' %}selected{% endif %}>Comemoração</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">Mensagem</label>
-                                <textarea name="mensagem" class="form-control" rows="4" required>{{ homenagem.mensagem }}</textarea>
-                            </div>
-                            <div class="form-check mb-4">
-                                <input class="form-check-input" type="checkbox" name="destaque" id="destaque" {% if homenagem.destaque %}checked{% endif %}>
-                                <label class="form-check-label fw-semibold" for="destaque">
-                                    Fixar em destaque
-                                </label>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button type="submit" class="btn btn-primary fw-semibold flex-grow-1">
-                                    <i class="bi bi-check-lg me-1"></i> Guardar Alterações
-                                </button>
-                                <a href="{% url 'inicio' %}" class="btn btn-outline-secondary">
-                                    Cancelar
-                                </a>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+  <main id="conteudo-principal" tabindex="-1">
+    <section aria-labelledby="sec-audio">
+      <h2 id="sec-audio">Controles de áudio e leitura assistida</h2>
+      <p>
+        Atalhos: Alt + L lê a lição; Alt + C lê o código com indentação;
+        Alt + R lê o resultado; Alt + S interrompe o áudio.
+      </p>
+      <label for="velocidade-voz">Velocidade da voz</label>
+      <select id="velocidade-voz">
+        <option value="0.85">Lenta (0.85x)</option>
+        <option value="1.0" selected>Normal (1.0x)</option>
+        <option value="1.2">Rápida (1.2x)</option>
+        <option value="1.45">Muito rápida (1.45x)</option>
+      </select>
+      <br>
+      <button type="button" id="btn-ler-licao">Ouvir lição em voz alta</button>
+      <button type="button" id="btn-ler-codigo">Ler código linha por linha e indentação</button>
+      <button type="button" id="btn-ler-resultado">Ouvir retorno da execução</button>
+      <button type="button" id="btn-parar-audio">Parar áudio</button>
+      <p id="status-audio" aria-live="polite" role="status"></p>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <section aria-labelledby="sec-explicacao">
+      <h2 id="sec-explicacao">Explicação da lição</h2>
+      <p id="texto-explicacao">{{ licao.explicacao }}</p>
+      {% if licao.orientacao_professor %}
+        <p id="texto-orientacao">Orientação do Professor Érico Bognove: {{ licao.orientacao_professor }}</p>
+      {% endif %}
+      {% if licao.dica_acessibilidade %}
+        <p id="texto-dica">Dica para leitura e indentação: {{ licao.dica_acessibilidade }}</p>
+      {% endif %}
+      {% if licao.saida_esperada %}
+        <p id="texto-esperada">Saída esperada: {{ licao.saida_esperada }}</p>
+      {% endif %}
+    </section>
+
+    <section aria-labelledby="sec-editor">
+      <h2 id="sec-editor">Área de escrita e execução de código Python</h2>
+      <form method="post">
+        {% csrf_token %}
+        <label for="id_codigo">Editor de código Python (use 4 espaços por nível de indentação)</label>
+        <textarea id="id_codigo" name="codigo" spellcheck="false" required>{{ codigo }}</textarea>
+        <button type="submit">Executar e verificar código</button>
+      </form>
+    </section>
+
+    {% if feedback %}
+      <section aria-labelledby="sec-resultado" aria-live="polite" role="status">
+        <h2 id="sec-resultado">Retorno da execução</h2>
+        <p id="texto-feedback">
+          Situação: {% if aprovado %}Aprovado{% else %}Precisa de revisão{% endif %}.
+          {{ feedback }}
+        </p>
+        {% if saida %}
+          <p>Saída do programa:</p>
+          <pre id="texto-saida">{{ saida }}</pre>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {% if ultimas_tentativas %}
+      <section aria-labelledby="sec-historico">
+        <h2 id="sec-historico">Últimas tentativas desta lição</h2>
+        <ul>
+          {% for tentativa in ultimas_tentativas %}
+            <li>
+              {% if tentativa.aprovado %}Aprovado{% else %}Revisar{% endif %} —
+              {{ tentativa.feedback_acessivel }}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </main>
+
+  <script>
+    (function () {
+      const synth = window.speechSynthesis;
+      const selectRate = document.getElementById('velocidade-voz');
+      const statusAudio = document.getElementById('status-audio');
+      const textareaCodigo = document.getElementById('id_codigo');
+
+      function pararFala() {
+        if (synth) {
+          synth.cancel();
+        }
+        statusAudio.textContent = 'Áudio interrompido.';
+      }
+
+      function falarTexto(texto, descricaoStatus) {
+        if (!synth) {
+          statusAudio.textContent = 'Síntese de voz não suportada neste navegador.';
+          return;
+        }
+        synth.cancel();
+        const limpo = (texto || '').replace(/\s+/g, ' ').trim();
+        if (!limpo) {
+          statusAudio.textContent = 'Não há conteúdo disponível para leitura em voz alta.';
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(limpo);
+        utterance.lang = 'pt-BR';
+        utterance.rate = parseFloat(selectRate.value || '1.0');
+        statusAudio.textContent = descricaoStatus || 'Lendo em voz alta.';
+        utterance.onend = function () {
+          statusAudio.textContent = 'Leitura concluída.';
+        };
+        synth.speak(utterance);
+      }
+
+      function lerLicao() {
+        const partes = [
+          document.querySelector('h1')?.textContent || '',
+          document.getElementById('texto-explicacao')?.textContent || '',
+          document.getElementById('texto-orientacao')?.textContent || '',
+          document.getElementById('texto-dica')?.textContent || '',
+          document.getElementById('texto-esperada')?.textContent || '',
+        ];
+        falarTexto(partes.join('. '), 'Lendo a lição em voz alta.');
+      }
+
+      function lerCodigoComIndentacao() {
+        const codigo = textareaCodigo ? textareaCodigo.value : '';
+        const linhas = codigo.split('\n');
+        if (!codigo.trim()) {
+          falarTexto('O editor de código está vazio.', 'Editor vazio.');
+          return;
+        }
+        const descricoes = linhas.map(function (linha, idx) {
+          const numero = idx + 1;
+          if (!linha.trim()) {
+            return `Linha ${numero}: em branco.`;
+          }
+          const tabs = (linha.match(/\t/g) || []).length;
+          const espacos = linha.length - linha.trimStart().length;
+          let infoEspacos = `sem indentação`;
+          if (tabs > 0 && espacos > 0) {
+            infoEspacos = `com ${tabs} tabulações e ${espacos} espaços`;
+          } else if (tabs > 0) {
+            infoEspacos = `com ${tabs} tabulações`;
+          } else if (espacos > 0) {
+            infoEspacos = `com ${espacos} espaços de indentação`;
+          }
+          return `Linha ${numero}, ${infoEspacos}: ${linha.trim()}`;
+        });
+        falarTexto(descricoes.join(' '), 'Lendo código linha por linha com indentação.');
+      }
+
+      function lerResultado() {
+        const feedbackEl = document.getElementById('texto-feedback');
+        const saidaEl = document.getElementById('texto-saida');
+        let texto = feedbackEl ? feedbackEl.textContent : '';
+        if (saidaEl && saidaEl.textContent.trim()) {
+          texto += ' Saída do programa: ' + saidaEl.textContent.trim();
+        }
+        falarTexto(texto, 'Lendo retorno da execução.');
+      }
+
+      document.getElementById('btn-ler-licao')?.addEventListener('click', lerLicao);
+      document.getElementById('btn-ler-codigo')?.addEventListener('click', lerCodigoComIndentacao);
+      document.getElementById('btn-ler-resultado')?.addEventListener('click', lerResultado);
+      document.getElementById('btn-parar-audio')?.addEventListener('click', pararFala);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.altKey && !event.ctrlKey && !event.metaKey) {
+          const tecla = event.key.toLowerCase();
+          if (tecla === 'l') {
+            event.preventDefault();
+            lerLicao();
+          } else if (tecla === 'c') {
+            event.preventDefault();
+            lerCodigoComIndentacao();
+          } else if (tecla === 'r') {
+            event.preventDefault();
+            lerResultado();
+          } else if (tecla === 's') {
+            event.preventDefault();
+            pararFala();
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
